@@ -19,6 +19,15 @@ test('本文の「約2.2倍」は、計算と同じ', () => {
   assert.ok(index.includes(`1.0mmから1.2mmに変えると、かたさは約${number}倍です。`));
 });
 
+/* autocomplete="off" がないと、別のページから戻ったときに、ブラウザーが前の選択だけを
+   page.js の初めの処理のあとで戻し、選んだ値と図が食いちがう */
+test('寸法の選択とフォームは、戻ったときに前の入力を復元させない', () => {
+  const sizes = index.match(/<input type="radio" name="(wire|outer|coils)"[^>]*>/g);
+  assert.equal(sizes.length, 12);
+  for (const input of sizes) assert.ok(input.includes(' autocomplete="off"'), input);
+  assert.match(index, /<form id="form" autocomplete="off"/);
+});
+
 test('設計には使えないという断りがある', () => {
   assert.ok(index.includes('計算上の目安です。'));
   assert.ok(index.includes('ばねを選んだり、作れるかを決めたりする数字には使えません。'));
