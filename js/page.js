@@ -240,6 +240,7 @@
     part.hidden = false;
     part.disabled = false;
   }
-  pickBaseSize(); // 再読み込みのときに、ブラウザーが前の選択を戻すことがある
+  // 前の選択の復元は、HTML の autocomplete="off" でも止めている（戻るボタンでは、この処理のあとに復元されるため）
+  pickBaseSize();
   update();
 })();
