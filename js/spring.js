@@ -1,18 +1,18 @@
 /* 押しばねの計算。画面には触らない。
    寸法は { wire: 線の太さmm, outer: 外側の幅mm, coils: 巻き数（端まで全部） } で受けとる。
-   どれも、もとのばねと比べた目安を出すためのもので、設計や部品選びには使えない。 */
+   どれも、基準のばねと比べた目安を出すためのもので、設計や部品選びには使えない。 */
 globalThis.SpringMath = (() => {
   'use strict';
 
-  const BASE = Object.freeze({ wire: 1.0, outer: 12, coils: 8 }); // もとのばね
+  const BASE = Object.freeze({ wire: 1.0, outer: 12, coils: 8 }); // 基準のばね
   const FREE_LENGTH = 40; // 重さをのせる前の長さ（mm）。どのばねも同じ
-  const BASE_SHRINK = 3; // もとのばねが縮む長さ（mm）
+  const BASE_SHRINK = 3; // 基準のばねが縮む長さ（mm）
   const END_COILS = 2; // 両端の1巻きずつは、ばねとして働かない
 
   const centerWidth = (size) => size.outer - size.wire; // 線の中心で測った幅
   const activeCoils = (size) => size.coils - END_COILS;
 
-  /* ばね定数 k = G × d^4 ÷ (8 × Na × D^3) を、もとのばねの k で割った値。
+  /* ばね定数 k = G × d^4 ÷ (8 × Na × D^3) を、基準のばねの k で割った値。
      同じ材料なら G は消えるので、寸法の比だけで決まる */
   function stiffnessRatio(size) {
     return (
@@ -25,7 +25,7 @@ globalThis.SpringMath = (() => {
   const isBase = (size) =>
     size.wire === BASE.wire && size.outer === BASE.outer && size.coils === BASE.coils;
 
-  /* 画面に出す倍率の数字。もとのばねと同じ寸法なら null */
+  /* 画面に出す倍率の数字。基準のばねと同じ寸法なら null */
   function ratioNumber(size) {
     if (isBase(size)) return null;
     const ratio = stiffnessRatio(size);
@@ -37,7 +37,7 @@ globalThis.SpringMath = (() => {
   /* 線どうしが全部くっついたときの長さ */
   const solidLength = (size) => size.coils * size.wire;
 
-  /* もとのばねが3mm縮む重さをのせたときの縮み。くっつく所より先へは縮まない */
+  /* 基準のばねが3mm縮む重さをのせたときの縮み。くっつく所より先へは縮まない */
   function shrink(size) {
     const wanted = BASE_SHRINK / stiffnessRatio(size);
     const limit = FREE_LENGTH - solidLength(size);

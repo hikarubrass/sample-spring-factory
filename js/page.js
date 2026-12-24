@@ -47,7 +47,7 @@
     const ratio = byId('ratio');
     ratio.classList.toggle('is-same', number === null);
     if (number === null) {
-      ratio.textContent = 'もとと同じ';
+      ratio.textContent = '基準と同じ';
       return;
     }
     const strong = document.createElement('b');
@@ -58,12 +58,18 @@
   function showLoad(size) {
     const base = shrink(BASE);
     const pick = shrink(size);
-    loadButton.textContent = wantsLoad ? '重さをおろす' : '同じ重さをのせる';
-    // 図の中の「◯.◯mm」は読み上げに届かないので、文でも伝える
-    byId('shrink-words').textContent = wantsLoad
-      ? `もとのばねは${base.mm.toFixed(1)}mm、選んだばねは${pick.mm.toFixed(1)}mm縮みました。`
-      : '';
-    byId('solid').textContent = wantsLoad && pick.isSolid ? 'すき間がなくなり、縮みきりました。' : '';
+    const baseMm = `${base.mm.toFixed(1)}mm`;
+    const pickMm = `${pick.mm.toFixed(1)}mm`;
+    const write = (id, words) => {
+      byId(id).textContent = wantsLoad ? words : '';
+    };
+    // ふつうの文と、上に残す帯の短い文。画面に合わせて、CSS がどちらか片方だけを出す
+    loadButton.querySelector('.in-full').textContent = wantsLoad ? '重さをおろす' : '同じ重さをのせる';
+    loadButton.querySelector('.in-band').textContent = wantsLoad ? '重さをおろす' : '重さをのせる';
+    write('shrink-words', `基準のばねは${baseMm}、選んだばねは${pickMm}縮みました。`);
+    write('solid-words', pick.isSolid ? 'すき間がなくなり、縮みきりました。' : '');
+    write('shrink-short', pick.isSolid ? `${pickMm}で縮みきり` : `縮み ${pickMm}`);
+    write('base-short', `基準は ${baseMm}`);
   }
 
   function showSizeInContact(size) {

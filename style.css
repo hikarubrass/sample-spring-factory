@@ -131,6 +131,8 @@ section {
   background: var(--film);
 }
 .note,
+.base-note,
+.load-words,
 caption,
 th {
   word-break: auto-phrase;
@@ -547,12 +549,30 @@ th {
 .result .btn {
   width: 100%;
 }
-.solid {
-  font-weight: 600;
+.result .btn {
+  padding-inline: 10px;
+}
+.base-note {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--sub);
+}
+.base-note-wide {
+  margin-bottom: 16px;
+}
+.base-note-narrow,
+.in-band {
+  display: none;
+}
+.load-words {
+  min-height: calc(3.2em + 12px); /* 2行ぶん。文が出ても、下のボタンが動かない */
+  padding-top: 12px;
+  font-weight: 500;
   font-size: 0.9375rem;
   line-height: 1.6;
-  min-height: 48px;
-  padding-top: 12px;
+}
+#solid-words {
+  font-weight: 600;
 }
 .with-size-wide {
   margin-top: 12px;
@@ -1068,9 +1088,6 @@ tbody td {
     position: static;
     padding: 4px var(--side) 24px;
   }
-  .result .btn {
-    padding-inline: 10px;
-  }
   .measure {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: 32px;
@@ -1089,7 +1106,13 @@ tbody td {
   }
   .result-ratio {
     grid-column: 1;
-    grid-row: 1 / 4;
+    grid-row: 1 / 3;
+  }
+  .result .base-note {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    margin: 0;
   }
   .ratio {
     font-size: 1.5rem;
@@ -1217,8 +1240,13 @@ tbody td {
     background: var(--sheet);
     z-index: 2;
   }
-  .measure-figure svg {
-    max-width: 330px;
+  .base-note-wide {
+    display: none;
+  }
+  .base-note-narrow {
+    display: block;
+    order: 1;
+    margin-top: 12px;
   }
   .result {
     padding-top: 10px;
@@ -1256,10 +1284,11 @@ tbody td {
     font-size: 1.5625rem;
     padding: 12px 0 11px;
   }
-  .result .solid {
+  .result .load-words {
     grid-column: 1 / 3;
-    min-height: 30px;
+    min-height: calc(3.2em + 6px);
     padding: 0 0 6px;
+    font-size: 0.875rem;
   }
   .result .with-size-wide {
     display: none;
@@ -1360,8 +1389,16 @@ tbody td {
   }
 }
 
-/* 高さのある画面では、選んでいる間も図と結果が上に残る。
-   文字を大きくすると em も大きくなるので、選ぶ所が隠れる前に残らなくなる */
+/* 実際に狭い画面だけ、図を小さくする。px なので、PC で文字を大きくしても図は縮まない */
+@media (max-width: 760px) {
+  .measure-figure svg {
+    max-width: 330px;
+  }
+}
+
+/* スマホでは、寸法を選んでいる間も図と結果が上に残る。
+   画面の高さが 47.5em（760px）以上なら大きな図のまま、それより低ければ、図を左、結果を右に並べた帯にする。
+   30em（480px）より低い画面と、文字を大きくした PC では残さない。文字を大きくすると em も大きくなるので、選ぶ所が隠れる前に残らなくなる */
 @media (max-width: 47.5em) and (min-height: 47.5em) {
   .measure-view {
     position: sticky;
@@ -1370,7 +1407,62 @@ tbody td {
   .set,
   .options input,
   #reset {
-    scroll-margin-top: 530px;
+    scroll-margin-top: 35rem;
+  }
+}
+@media (min-width: 20em) and (max-width: 47.5em) and (max-width: 760px) and (min-height: 30em) and (max-height: 47.49em) {
+  .in-full {
+    display: none;
+  }
+  .in-band {
+    display: block;
+  }
+  .measure-view {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: min(170px, 45%) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 16px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .measure-figure {
+    grid-row: 1 / 4;
+    align-self: center;
+  }
+  .result {
+    display: contents;
+  }
+  .result > * {
+    grid-column: 2;
+  }
+  .result .ratio {
+    margin: 0 0 4px;
+  }
+  .result .ratio.is-same {
+    padding-block: 0.5625rem; /* 倍率の数字と同じ高さにして、選んだときに帯が動かないようにする */
+  }
+  .result #load {
+    grid-row: 2;
+  }
+  .result .load-words {
+    grid-column: 2;
+    min-height: calc(3.2em + 4px);
+    padding: 4px 0 0;
+  }
+  /* 小さな図では寸法の文字が読めないので、ばねの名前だけを大きくして残す */
+  .measure-figure .dim,
+  .measure-figure .shrink {
+    display: none;
+  }
+  .measure-figure .caption text {
+    font-size: 42px;
+  }
+  .set,
+  .options input,
+  #reset {
+    scroll-margin-top: 15rem;
   }
 }
 .with-size-narrow {
@@ -1485,16 +1577,13 @@ tbody td {
     border-width: 1px;
     border-radius: 3px;
   }
-  .measure-figure svg {
-    max-width: 100%;
-  }
   .result {
     display: block;
   }
   .result #load {
     width: 100%;
   }
-  .result .solid {
+  .result .load-words {
     min-height: 0;
     padding-block: 8px;
   }

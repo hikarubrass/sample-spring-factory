@@ -1,4 +1,4 @@
-/* 「3か所を測る」の図の中身を作る。もとのばねと選んだばねを、同じ倍率で並べる。
+/* 「3か所を測る」の図の中身を作る。基準のばねと選んだばねを、同じ倍率で並べる。
    座標は index.html の <svg id="figure" viewBox="0 0 560 590"> に合わせてある。 */
 globalThis.MeasureFigure = (() => {
   'use strict';
@@ -9,7 +9,7 @@ globalThis.MeasureFigure = (() => {
   const SCALE = 10.5; // 1mm の大きさ
   const FLOOR = 500; // ばねを置く床の高さ
   const TOP = FLOOR - FREE_LENGTH * SCALE; // 重さをのせる前の、ばねの上の端
-  const BASE_X = 116; // もとのばねの中心
+  const BASE_X = 106; // 基準のばねの中心
   const PICK_X = 356; // 選んだばねの中心
   const WIDEST = 84; // いちばん太いばね（幅16mm）の半分。寸法線はこの外に置く
   const REST_GAP = 20; // のせる前の重さを、ばねから浮かせる高さ
@@ -77,7 +77,7 @@ globalThis.MeasureFigure = (() => {
     }
     return (
       `<g class="dim dim-coils"><path d="M${x} ${FLOOR}V${round(FLOOR - length * SCALE)}${ticks}"/>` +
-      `<text text-anchor="end" x="${x - 10}" y="${round(FLOOR - (length * SCALE) / 2 + 6)}">${size.coils}巻き</text></g>`
+      `<text text-anchor="end" x="${x - 8}" y="${round(FLOOR - (length * SCALE) / 2 + 6)}">${size.coils}巻き</text></g>`
     );
   }
 
@@ -107,18 +107,18 @@ globalThis.MeasureFigure = (() => {
     const place = (x, drawing) => `<g transform="translate(${x} ${FLOOR})">${drawing}</g>`;
 
     return (
-      `<path class="free-line" d="M20 ${TOP}H540"/>` +
+      `<path class="free-line" d="M10 ${TOP}H540"/>` +
       `<path class="axis" d="M${BASE_X} ${TOP - 14}V${FLOOR + 22}M${PICK_X} ${TOP - 14}V${FLOOR + 12}"/>` +
       place(BASE_X, draw({ id: 'base', size: BASE, length: baseLength, scale: SCALE, look: 'line', outline: 1.2 })) +
       place(PICK_X, draw({ id: 'pick', size, length: pickLength, scale: SCALE, outline: 1.5 })) +
-      `<path class="floor" d="M20 ${FLOOR + 1}H540"/>` +
+      `<path class="floor" d="M10 ${FLOOR + 1}H540"/>` +
       weight(BASE_X, plateAt(baseTop), isLoaded) +
       weight(PICK_X, plateAt(pickTop), isLoaded) +
       widthDimension(size) +
       wireDimension(size, pickLength) +
       coilDimension(size, pickLength) +
       (isLoaded ? shrinkDimension(baseTop, pickTop, size) : '') +
-      `<g class="caption"><text x="${BASE_X}" y="574" text-anchor="middle">もとのばね</text>` +
+      `<g class="caption"><text x="${BASE_X}" y="574" text-anchor="middle">基準のばね</text>` +
       `<text class="caption-main" x="${PICK_X}" y="574" text-anchor="middle">選んだばね</text></g>`
     );
   }
