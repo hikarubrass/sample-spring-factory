@@ -1,0 +1,16 @@
+# 秘密の値
+.env
+.env.*
+*.pem
+*.key
+
+# 書き出したもの・OS やエディタのごみ
+node_modules/
+*.zip
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
