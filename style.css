@@ -1099,7 +1099,7 @@ tbody td {
   }
   .result {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 24px;
     align-items: start;
   }
@@ -1117,6 +1117,7 @@ tbody td {
     margin: 0;
   }
   .ratio {
+    min-height: 5.25rem; /* 「基準と同じ」と数字の高さをそろえ、選んでも下が動かないようにする */
     font-size: 1.5rem;
   }
   .ratio b {
@@ -1124,6 +1125,9 @@ tbody td {
   }
   .result #load {
     grid-row: 1;
+  }
+  .load-words {
+    min-height: calc(8em + 12px); /* 縮みきったときの5行ぶん */
   }
   .measure-note {
     display: block;
