@@ -20,6 +20,11 @@ test('共有用の URL と画像は、公開している場所を指す', () => 
   assert.equal(meta('twitter:card'), 'summary_large_image');
 });
 
+/* リンクの点検は canonical を外して見るので、404 に入っていないことをここで見る */
+test('404.html: canonical がない', () => {
+  assert.doesNotMatch(pages['404.html'], /canonical/i);
+});
+
 test('最初の図は、もとの寸法で計算した図と同じ', () => {
   const figure = index.match(/<svg id="figure"[^>]*>([\s\S]*?)<\/svg>/)[1];
   assert.equal(figure, MeasureFigure.render(SpringMath.BASE, 0, false));
