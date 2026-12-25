@@ -9,6 +9,17 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const pages = { 'index.html': read('index.html'), '404.html': read('404.html') };
 const index = pages['index.html'];
 
+test('共有用の URL と画像は、公開している場所を指す', () => {
+  const site = 'https://hikarubrass.github.io/sample-spring-factory/';
+  const meta = (name) => index.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`))?.[1] ?? '';
+  assert.equal(meta('og:url'), site);
+  assert.ok(index.includes(`<link rel="canonical" href="${site}">`));
+  assert.ok(meta('og:image').startsWith(site));
+  assert.ok(existsSync(new URL(meta('og:image').slice(site.length), root)));
+  assert.ok(meta('og:title') && meta('og:description'));
+  assert.equal(meta('twitter:card'), 'summary_large_image');
+});
+
 test('最初の図は、もとの寸法で計算した図と同じ', () => {
   const figure = index.match(/<svg id="figure"[^>]*>([\s\S]*?)<\/svg>/)[1];
   assert.equal(figure, MeasureFigure.render(SpringMath.BASE, 0, false));
@@ -63,7 +74,7 @@ for (const [name, html] of Object.entries(pages)) {
   });
 
   test(`${name}: 読み込むファイルが全部あり、外からは読み込まない`, () => {
-    for (const [, path] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+    for (const [, path] of html.replace(/<link rel="canonical"[^>]*>/, '').matchAll(/(?:src|href)="([^"#]+)"/g)) {
       assert.doesNotMatch(path, /^(https?:)?\/\//);
       if (!path.startsWith('data:')) assert.ok(existsSync(new URL(path, root)), path);
     }

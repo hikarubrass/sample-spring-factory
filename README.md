@@ -41,7 +41,7 @@ js/spring-drawing.js   ばねの絵を SVG で作る
 js/measure-figure.js   2本のばねと寸法線を並べた図
 js/contact-check.js    フォームの入力の確かめ
 js/page.js             画面の動き
-images/                アイコン
+images/                アイコンと、共有されたときに出る画像 ogp.png（元は design/ogp.html）
 tests/                 計算・図・文章の数字の確かめ
 screenshots/           画面の画像
 design/                デザインガイドと、作る前の画面の見本（表示には使わない）
@@ -52,7 +52,7 @@ design/                デザインガイドと、作る前の画面の見本（
 
 ## 見方と確かめ方
 
-`index.html` をブラウザで開くと見られます。ファイルの場所は全部相対で書いているので、サブフォルダに置いても動きます。
+`index.html` をブラウザで開くと見られます。ファイルの場所は全部相対で書いているので、サブフォルダに置いても動きます。`<head>` の共有用の URL（`og:url`・`og:image`・`canonical`）だけは、公開した場所の完全な URL です。別の場所に置くときは書き直します。
 
 計算の確かめは、Node.js（22以上）で動きます。追加の部品は要りません。
 
