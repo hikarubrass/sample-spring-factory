@@ -251,6 +251,7 @@ th {
   min-height: 72px;
 }
 .head .name {
+  word-break: keep-all;
   font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: 0.04em;
