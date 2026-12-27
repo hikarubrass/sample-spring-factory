@@ -79,9 +79,14 @@ h3 {
 }
 h1 {
   font-weight: 300;
-  font-size: clamp(2.375rem, 5.28vw, 4.75rem);
+  font-size: clamp(2.375rem, 5.28vw, min(4.75rem, 85px)); /* 85px は、文字を大きくしても「送ってください。」が列に入る上限 */
   line-height: 1.24;
   letter-spacing: 0.005em;
+  max-width: 13em;
+}
+/* 「折れたばね、」のあとで折る。次の言葉が同じ行に入らないだけの余白をとる */
+h1 .nb:first-child {
+  margin-inline-end: 4em;
 }
 h2 {
   font-weight: 300;
@@ -97,8 +102,28 @@ h3 {
 p {
   text-wrap: pretty;
 }
+/* 途中で折らない言葉。long は、狭い画面では中の nb のあいだでも折る。
+   inline-block や br は、読み上げる名前に空白が入り、ページ内の検索でも見つからなくなるので使わない */
 .nb {
-  display: inline-block;
+  white-space: nowrap;
+}
+.ask-head .part {
+  white-space: nowrap;
+}
+@media (max-width: 28em) {
+  .nb.long {
+    white-space: normal;
+  }
+}
+/* 質問の見出しが細い列になる幅。文字を大きくすると part が入りきらないので、中でも折れるようにする。
+   前から詰めて折り、入るときは part のあいだで折る */
+@media (min-width: 60em) {
+  .ask-head h2 {
+    text-wrap: wrap;
+  }
+  .ask-head .part {
+    white-space: normal;
+  }
 }
 a {
   color: var(--dim);

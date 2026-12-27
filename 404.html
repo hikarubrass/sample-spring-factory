@@ -67,10 +67,8 @@
       font-size: clamp(min(2.125rem, 11vw), 4.6vw, 4.125rem);
       font-weight: 300;
       line-height: 1.24;
+      max-width: 12em; /* 「図面は、」のあとで折れる幅 */
       font-feature-settings: "palt";
-    }
-    h1 span {
-      display: inline-block;
     }
     main p {
       margin-top: 16px;
@@ -117,7 +115,7 @@
 <div class="band"><p class="wrap"><span><span class="nb">制作サンプル・</span><span class="nb">架空の</span><span class="nb">会社です</span></span></p></div>
 <header class="wrap"><p class="name">ヒトマキばね製作所</p></header>
 <main class="wrap">
-  <h1><span>このページの</span><span>図面は、</span><br><span>見つかりません。</span></h1>
+  <h1><span class="nb">このページの</span><span class="nb">図面は、</span><span class="nb">見つかりません。</span></h1>
   <p>アドレスが変わったか、入力がちがうかもしれません。</p>
   <p><a id="home" href="index.html">最初のページへ戻る</a></p>
   <!-- 抜けたばねのあと。点線の輪郭と、軸の線だけを残す -->

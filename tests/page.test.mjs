@@ -91,4 +91,11 @@ for (const [name, html] of Object.entries(pages)) {
     assert.ok(html.replace(/<[^>]+>/g, '').includes('制作サンプル・架空の会社です'));
     assert.equal(html.match(/<h1>/g).length, 1);
   });
+
+  test(`${name}: 読み上げる名前に空白が入る区切り方（wbr・見出しの br・inline-block の nb）をしない`, () => {
+    assert.doesNotMatch(html, /<wbr/);
+    for (const [, inner] of html.matchAll(/<h[1-6][^>]*>(.*?)<\/h[1-6]>/g)) assert.doesNotMatch(inner, /<br/);
+    const css = html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? readFileSync(new URL('style.css', root), 'utf8');
+    assert.match(css, /\.nb \{\s*white-space: nowrap;\s*\}/);
+  });
 }
