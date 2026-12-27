@@ -49,7 +49,9 @@
       display: flex;
       align-items: center;
       min-height: 44px;
-      word-break: keep-all;
+    }
+    .nb {
+      white-space: nowrap;
     }
     .name {
       padding-block: 20px;
@@ -112,7 +114,7 @@
   </style>
 </head>
 <body>
-<div class="band"><p class="wrap"><span>制作サンプル・<wbr>架空の<wbr>会社です</span></p></div>
+<div class="band"><p class="wrap"><span><span class="nb">制作サンプル・</span><span class="nb">架空の</span><span class="nb">会社です</span></span></p></div>
 <header class="wrap"><p class="name">ヒトマキばね製作所</p></header>
 <main class="wrap">
   <h1><span>このページの</span><span>図面は、</span><br><span>見つかりません。</span></h1>

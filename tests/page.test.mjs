@@ -88,7 +88,7 @@ for (const [name, html] of Object.entries(pages)) {
   test(`${name}: 検索に出さない。通信と送信を止める。架空だと最初に書く`, () => {
     assert.ok(html.includes('<meta name="robots" content="noindex">'));
     assert.match(html, /Content-Security-Policy" content="connect-src 'none'; form-action 'none'/);
-    assert.ok(html.replaceAll('<wbr>', '').includes('制作サンプル・架空の会社です'));
+    assert.ok(html.replace(/<[^>]+>/g, '').includes('制作サンプル・架空の会社です'));
     assert.equal(html.match(/<h1>/g).length, 1);
   });
 }
